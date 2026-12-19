@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة المناسبات</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600;700&family=Almarai:wght@300;400;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: شاشة تلفزيون ٦٦٢٫٥ بنمط زخرفي هادئ. الساعة والتاريخ الهجري يمين، المناسبات يسار، شريط الذكر أسفلهما، والأدعية بصور أصلية. */
 :root {
@@ -615,6 +615,24 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 :root[data-ui="g"] .sv-src { margin-top: 1rem; font-size: 1.7rem; color: var(--accent); opacity: .95; }
 .sv-src { display: none; }
 :root[data-ui="g"] .sv-src { display: block; }
+
+/* ===== زجاجي حديث ===== */
+:root[data-ui="g"] { --font-body: "Almarai", "IBM Plex Sans Arabic", system-ui, sans-serif; --font-display: "Almarai", "IBM Plex Sans Arabic", system-ui, sans-serif; --gl: linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.05) 55%, rgba(255,255,255,.10)); --glb: blur(1.4rem) saturate(1.8); --surface: rgba(255,255,255,.10); --line: rgba(255,255,255,.22); }
+:root[data-ui="g"] body { background: radial-gradient(70% 55% at 8% 0%, rgba(var(--br), .55), transparent 70%), radial-gradient(55% 50% at 100% 8%, rgba(var(--ar), .40), transparent 68%), radial-gradient(70% 60% at 60% 105%, rgba(var(--br), .35), transparent 70%), radial-gradient(50% 45% at 0% 100%, rgba(var(--ar), .28), transparent 70%), linear-gradient(180deg, var(--bg), var(--bg2)); background-attachment: fixed; }
+:root[data-ui="g"] .clock, :root[data-ui="g"] .hijri-day { font-weight: 300; }
+:root[data-ui="g"] .tabs { background: var(--gl); border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.5), 0 1.2rem 3rem -1rem rgba(0,0,0,.5); -webkit-backdrop-filter: var(--glb); backdrop-filter: var(--glb); }
+:root[data-ui="g"] .events .pr { background: var(--gl); border: 1px solid rgba(255,255,255,.26); border-radius: 99px; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 .8rem 2rem -1rem rgba(0,0,0,.5); -webkit-backdrop-filter: var(--glb); backdrop-filter: var(--glb); }
+:root[data-ui="g"] .events .pr.next { background: rgba(255,255,255,.93); border-color: #fff; box-shadow: 0 .6rem 1.8rem rgba(0,0,0,.3); }
+:root[data-ui="g"] .events > .next { background: linear-gradient(160deg, rgba(var(--br), .45), rgba(var(--br), .14)); border: 1px solid rgba(255,255,255,.3); border-radius: 99px; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 .8rem 2rem -1rem rgba(0,0,0,.5); -webkit-backdrop-filter: var(--glb); backdrop-filter: var(--glb); }
+:root[data-ui="g"] .events .pin, :root[data-ui="g"] .dhikr { border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 2px 1px rgba(255,255,255,.5), inset 0 -2px 8px rgba(255,255,255,.1), 0 2rem 4rem -1.4rem rgba(0,0,0,.6); }
+:root[data-ui="g"] .dhikr { background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.04) 60%), linear-gradient(135deg, rgba(var(--br), .55), rgba(var(--ar), .18)); -webkit-backdrop-filter: var(--glb); backdrop-filter: var(--glb); }
+:root[data-ui="g"] .dhikr-text { font-family: "Noto Kufi Arabic", "Almarai", sans-serif; font-weight: 400; line-height: 1.85; }
+:root[data-ui="g"] .sv-txt { font-family: "Noto Kufi Arabic", "Almarai", sans-serif; }
+:root[data-ui="g"] .duas .tile, :root[data-ui="g"] .lib-grid .tile, :root[data-ui="g"] .homeapps .happ { border: 1px solid rgba(255,255,255,.34); box-shadow: inset 0 2px 1px rgba(255,255,255,.4), 0 1.2rem 2.4rem -1rem rgba(0,0,0,.55); }
+:root[data-ui="g"] .happ:focus-visible, :root[data-ui="g"] .tile:focus-visible { outline: .22rem solid #fff; outline-offset: .12rem; transform: scale(1.04); box-shadow: 0 0 0 .6rem rgba(255,255,255,.16), 0 2rem 4rem -1rem rgba(0,0,0,.6); }
+:root[data-ui="g"] .sheet { background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05)), rgba(14,10,32,.78); -webkit-backdrop-filter: blur(2rem) saturate(1.6); backdrop-filter: blur(2rem) saturate(1.6); border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 2px 1px rgba(255,255,255,.4), 0 3rem 6rem -2rem rgba(0,0,0,.7); }
+:root[data-ui="g"] .scard { background: var(--gl); border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.4); }
+:root[data-ui="g"] .gear, :root[data-ui="g"] .wx, :root[data-ui="g"] .sysbtn { background: var(--gl); border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45); }
 </style>
 </head>
 <body>
