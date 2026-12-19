@@ -677,6 +677,23 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 :root[data-ui="g"] .now .info { flex-direction: row; white-space: nowrap; }
 :root[data-ui="g"] .now .info > * { display: flex; align-items: center; flex-direction: row; white-space: nowrap; }
 :root[data-ui="g"] .now .hijri-rest > * { white-space: nowrap; }
+
+/* ===== مثل النموذج: هيرو بلا بطاقة + أدعية زجاجية ===== */
+:root[data-ui="g"] .events .pin { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start; text-align: start; padding: 0 1rem; gap: 1.2rem; }
+:root[data-ui="g"] .events .pin .art, :root[data-ui="g"] .events .pin .ic { display: none !important; }
+:root[data-ui="g"] .events .pin .badge { position: static; display: inline-flex; padding: .5rem 1.5rem; border-radius: 99px; font-size: 1.4rem; background: var(--gl); color: var(--fg); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+:root[data-ui="g"] .events .pin b { position: static; font-size: 5.2rem !important; line-height: 1.2; font-weight: 800; text-shadow: 0 8px 40px rgba(0,0,0,.5); }
+:root[data-ui="g"] .events .pin span:not(.ic) { position: static; font-size: 1.9rem !important; font-weight: 300; opacity: .92; max-width: 48rem; }
+:root[data-ui="g"] .events .pin::after { content: "\25B6  تشغيل"; display: inline-flex; align-items: center; height: 5.6rem; padding: 0 3rem; border-radius: 99px; background: #fff; color: #1b1433; font-size: 1.9rem; font-weight: 700; box-shadow: 0 0 0 .5rem rgba(255,255,255,.18), 0 18px 40px rgba(0,0,0,.4); margin-top: .8rem; order: 9; align-self: flex-start; flex: none; width: auto; position: static; inset: auto; }
+:root[data-ui="g"] .events .pin:focus-visible { transform: none; outline: 0; }
+:root[data-ui="g"] .events .pin:focus-visible::after { box-shadow: 0 0 0 .8rem rgba(255,255,255,.35), 0 18px 40px rgba(0,0,0,.4); transform: scale(1.06); }
+:root[data-ui="g"] .duas .tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: start; height: 10rem; min-height: 10rem; padding: 1.4rem 1.6rem; border: 0; border-radius: 2.2rem; background: linear-gradient(160deg, rgba(255,255,255,.26), rgba(255,255,255,.08) 55%, rgba(255,255,255,.14)), rgba(30,22,60,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), inset 0 2px 1px rgba(255,255,255,.5), 0 26px 54px -20px rgba(0,0,0,.6); -webkit-backdrop-filter: blur(.4rem); backdrop-filter: blur(.4rem); }
+:root[data-ui="g"] .duas .tile .art { display: none !important; }
+:root[data-ui="g"] .duas .tile .badge { position: absolute; top: 1.2rem; left: 1.4rem; }
+:root[data-ui="g"] .duas .tile .ic { position: static; width: 3.4rem; height: 3.4rem; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+:root[data-ui="g"] .duas .tile b { position: static; font-size: 1.9rem; font-weight: 700; }
+:root[data-ui="g"] .duas .tile > span:not(.ic) { display: none; }
+:root[data-ui="g"] .duas .tile:focus-visible { transform: translateY(-.5rem) scale(1.05); outline: 0; background: linear-gradient(160deg, rgba(255,255,255,.45), rgba(255,255,255,.16)); box-shadow: inset 0 0 0 2px #fff, 0 0 0 .6rem rgba(255,255,255,.16), 0 34px 60px -10px rgba(0,0,0,.65); }
 </style>
 </head>
 <body>
