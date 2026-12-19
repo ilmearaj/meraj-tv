@@ -723,6 +723,7 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 :root[data-ui="g"] .now .clock small { font-size: 1.6rem; transform: translateY(-.12rem); }
 :root[data-ui="g"] .now .info, :root[data-ui="g"] .now .info * { line-height: 1.2; }
 :root[data-ui="g"] .now .info { align-items: center; padding-top: 0; padding-bottom: 0; }
+:root[data-ui="g"] .events .prayers { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
 </style>
 </head>
 <body>
@@ -2439,25 +2440,52 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 
   /* مواقيت الصلاة (Aladhan): الطريقة الجعفرية افتراضياً، أو الطريقة الرسمية للبلد */
   var PR = null, PRERR = false, prDay = "";
-  var PRN = [["Fajr", "الفجر"], ["Sunrise", "الشروق"], ["Dhuhr", "الظهرين"], ["Maghrib", "المغرب"], ["Isha", "العشائين"]];
+  var PRN = [["Fajr", "الفجر"], ["Sunrise", "الشروق"], ["Dhuhr", "الظهرين"], ["Maghrib", "المغرب"]];
   var PRS = PRN.concat([["Midnight", "منتصف الليل"]]);
   /* الأوقات الخام من الخدمة + ضبطك باليدوي بالدقائق. منتصف الليل (الجعفري) = منتصف المدة بين الغروب وفجر اليوم التالي */
   function tuned(raw) {
     var t = {};
     PRN.forEach(function (p) { t[p[0]] = raw[p[0]] + (state.ptune[p[0]] || 0); });
-    var mid = raw.Sunset + (raw.Fajr + 1440 - raw.Sunset) / 2;
-    t.Midnight = Math.round(mid + (state.ptune.Midnight || 0)) % 1440;
+    var mid = raw.Sunset + ((raw.FajrA || raw.Fajr) + 1440 - raw.Sunset) / 2;
+    t.Midnight = Math.floor(mid + (state.ptune.Midnight || 0)) % 1440;
     return t;
   }
   function retune() { if (PR && PR.raw) { PR.t = tuned(PR.raw); renderPrayers(); } }
   function prMethod() { return state.pmethod === "official" ? curLoc().c.off : 0; }
   function pad2(n) { return ("0" + n).slice(-2); }
+  /* مواقيت شيعة الكويت (مطابقة لتطبيق ShiaPrayersQ8): فجر ١٨° للأذان و١٥° للصلاة، الظهر = الزوال + ٢ د، المغرب = الغروب + ١٥ د، العشاءان = المغرب */
+  function calcLocal(n, lat, lon) {
+    var tz = -n.getTimezoneOffset() / 60, R = Math.PI / 180;
+    var jd = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5 + 2440587.5 - 2451545 - lon / 360;
+    var g = (357.529 + 0.98560028 * jd) % 360, q = (280.459 + 0.98564736 * jd) % 360;
+    var L = (q + 1.915 * Math.sin(g * R) + 0.020 * Math.sin(2 * g * R)) % 360, e = 23.439 - 0.00000036 * jd;
+    var RA = (Math.atan2(Math.cos(e * R) * Math.sin(L * R), Math.cos(L * R)) / R / 15 + 24) % 24;
+    var D = Math.asin(Math.sin(e * R) * Math.sin(L * R)) / R;
+    var eq = q / 15 - RA; eq = ((eq + 12) % 24 + 24) % 24 - 12;
+    var noon = 12 + tz - lon / 15 - eq;
+    function at(a, ccw) {
+      var v = (-Math.sin(a * R) - Math.sin(lat * R) * Math.sin(D * R)) / (Math.cos(lat * R) * Math.cos(D * R));
+      if (v > 1 || v < -1) return null;
+      var h = Math.acos(v) / R / 15; return (ccw ? noon - h : noon + h) * 60;
+    }
+    var fa = at(18, true), fp = at(15, true), sr = at(0.833, true), ss = at(0.833, false);
+    if (fa === null || fp === null || sr === null || ss === null) return null;
+    var sun = Math.floor(ss + 1e-6), zw = Math.round(noon * 60);
+    return { Fajr: Math.round(fp), FajrA: Math.round(fa), Sunrise: Math.round(sr - 0.25), Dhuhr: zw + 2, Sunset: sun, Maghrib: sun + 15 };
+  }
   function loadPrayers() {
     var L = curLoc(), n = new Date(), m = prMethod();
     prDay = n.getFullYear() + "-" + n.getMonth() + "-" + n.getDate();
-    var key = ["v2", m, L.city[1], L.city[2], prDay].join("|");
+    var key = ["v3", m, L.city[1], L.city[2], prDay].join("|");
     var c = lsGet("tv-hijri-pr");
     if (c && c.key === key && c.raw) { PR = c; PR.t = tuned(PR.raw); PRERR = false; renderPrayers(); return; }
+    if (m === 0) {
+      var lc = calcLocal(n, L.city[1], L.city[2]);
+      if (lc) {
+        var tzn = ""; try { tzn = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        PR = { key: key, tz: tzn, raw: lc }; PR.t = tuned(lc); PRERR = false; renderPrayers(); return;
+      }
+    }
     PR = null; PRERR = false; renderPrayers();
     var url = "https://api.aladhan.com/v1/timings/" + pad2(n.getDate()) + "-" + pad2(n.getMonth() + 1) + "-" + n.getFullYear() + "?latitude=" + L.city[1] + "&longitude=" + L.city[2] + "&method=" + m;
     getJSON(url).then(function (j) {
@@ -2486,7 +2514,7 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
   function renderPrayers() {
     var box = $("prayers"), L = curLoc(), head = "<div class=\"pr-h\"><b>مواقيت الصلاة</b><span>" + L.city[0] + (prMethod() === 0 ? " · جعفري" : "") + "</span></div>";
     if (!PR) { box.innerHTML = head + "<div class=\"pr-msg\">" + (PRERR ? "تعذّر جلب المواقيت. تحتاج اتصالاً بالإنترنت." : "جاري تحميل المواقيت…") + "</div>"; return; }
-    var now = nowMin(PR.tz), nextK = null, diff = 0, order = ["Fajr", "Dhuhr", "Maghrib", "Isha"];
+    var now = nowMin(PR.tz), nextK = null, diff = 0, order = ["Fajr", "Dhuhr", "Maghrib"];
     for (var i = 0; i < order.length; i++) if (PR.t[order[i]] > now) { nextK = order[i]; diff = PR.t[nextK] - now; break; }
     if (!nextK) { nextK = "Fajr"; diff = PR.t.Fajr + 1440 - now; }
     var h = head;
@@ -2505,7 +2533,7 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 
   /* الأذان والتنبيه: ملفات الصوت audio/adhan-1.mp3 … ، وللفجر اختيارياً audio/adhan-fajr-1.mp3 … */
   var ADHAN_VOICES = [{ n: "الحاج أباذر الحلواجي" }, { n: "الصوت الثاني" }, { n: "الصوت الثالث" }];
-  var ADHAN_PR = [["Fajr", "الفجر"], ["Dhuhr", "الظهرين"], ["Maghrib", "المغرب"], ["Isha", "العشائين"]];
+  var ADHAN_PR = [["Fajr", "الفجر"], ["Dhuhr", "الظهرين"], ["Maghrib", "المغرب"]];
   var adhanOk = {}, adhanAudio = $("adhanVid"), adhanTimer = 0;
   function probeFile(f, cb) {
     if (f in adhanOk) { cb(adhanOk[f]); return; }
