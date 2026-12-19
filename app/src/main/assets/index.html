@@ -724,6 +724,10 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 :root[data-ui="g"] .now .info, :root[data-ui="g"] .now .info * { line-height: 1.2; }
 :root[data-ui="g"] .now .info { align-items: center; padding-top: 0; padding-bottom: 0; }
 :root[data-ui="g"] .events .prayers { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+/* ===== خلفية تكعيبية ===== */
+:root[data-ui="g"] body { background: #1a1410 !important; }
+:root[data-ui="g"] body::before { display: block !important; content: ""; position: fixed; z-index: 0; inset: 0; width: auto; height: auto; left: 0; right: 0; top: 0; bottom: 0; background: url("images/bg-cubism.jpg") center / cover no-repeat; opacity: 1; filter: none; pointer-events: none; }
+:root[data-ui="g"] body::after { background: linear-gradient(270deg, rgba(14,10,8,.9) 0%, rgba(14,10,8,.72) 50%, rgba(14,10,8,.4) 85%), linear-gradient(0deg, rgba(14,10,8,.8), rgba(14,10,8,.35) 45%, rgba(14,10,8,.25)) !important; opacity: 1 !important; display: none !important; }
 </style>
 </head>
 <body>
