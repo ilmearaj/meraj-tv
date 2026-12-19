@@ -328,6 +328,33 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** درجة صوت التلفزيون الحالية (رقم الدرجة). */
+        @JavascriptInterface
+        public int getVolIdx() {
+            try {
+                AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                return am.getStreamVolume(AudioManager.STREAM_MUSIC);
+            } catch (Exception e) {
+                return 0;
+            }
+        }
+
+        /** يضبط صوت التلفزيون على درجة محددة (١ = أهدأ درجة). */
+        @JavascriptInterface
+        public void setVolIdx(final int idx) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                        int max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                        am.setStreamVolume(AudioManager.STREAM_MUSIC, Math.max(0, Math.min(max, idx)), 0);
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
         /** مستوى صوت التلفزيون الحالي (٠–١٠٠). */
         @JavascriptInterface
         public int getVol() {
