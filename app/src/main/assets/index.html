@@ -724,59 +724,9 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 :root[data-ui="g"] .now .info, :root[data-ui="g"] .now .info * { line-height: 1.2; }
 :root[data-ui="g"] .now .info { align-items: center; padding-top: 0; padding-bottom: 0; }
 :root[data-ui="g"] .events .prayers { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
-/* ===== سماء: صورة القبة + غيوم + أجواء (غروب/ليل/ظهر/مطر) ===== */
-:root[data-ui="g"] body { background: #0c0a14 !important; }
-:root[data-ui="g"] body::before, :root[data-ui="g"] body::after { display: none !important; }
-#sky { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #0c0a14; --lt: 255,170,80; }
-#sky > div { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-#sky .ph { background: url("images/bg-photo.jpg") center / cover no-repeat; }
-#sky .cl { width: 200%; right: auto; height: 60%; bottom: auto; background-repeat: repeat-x; background-size: 50% 100%; will-change: transform; }
-#sky .cl1 { background-image: url("images/cloud1.png"); opacity: .5; animation: skydrift 260s linear infinite; }
-#sky .cl2 { background-image: url("images/cloud2.png"); opacity: .38; top: 8%; height: 52%; animation: skydrift 420s linear infinite reverse; }
-@keyframes skydrift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-#sky .tone { opacity: 0; transition: opacity 1.2s; }
-#sky .stars { bottom: auto; height: 65%; background: url("images/stars.png") center top / 100% 100% no-repeat; opacity: 0; transition: opacity 1.2s; animation: twk 5s ease-in-out infinite alternate; }
-@keyframes twk { from { filter: brightness(.7); } to { filter: brightness(1.25); } }
-#sky .lt { background: radial-gradient(ellipse 20% 32% at 50% 27%, rgba(var(--lt), .5), rgba(var(--lt), 0) 72%), radial-gradient(ellipse 75% 38% at 50% 64%, rgba(var(--lt), .26), rgba(var(--lt), 0) 72%), linear-gradient(180deg, rgba(var(--lt), .18), rgba(var(--lt), 0) 48%); animation: skypulse 10s ease-in-out infinite alternate; }
-@keyframes skypulse { from { opacity: .7; } to { opacity: 1; } }
-#sky .rain { opacity: 0; transition: opacity 1.2s; overflow: hidden; }
-#sky .rain i { position: absolute; left: 0; top: -100%; width: 100%; height: 200%; background-repeat: repeat; will-change: transform; }
-#sky .rain i:first-child { background-image: url("images/rain1.png"); background-size: 512px 512px; animation: rainfall .7s linear infinite; }
-#sky .rain i:last-child { background-image: url("images/rain2.png"); background-size: 768px 768px; animation: rainfall 1.1s linear infinite; }
-@keyframes rainfall { from { transform: translate(0,0); } to { transform: translate(-6%, 50%); } }
-#sky .flash { background: rgba(200,215,255,.55); opacity: 0; }
-#sky[data-sky="night"] { --lt: 120,150,255; }
-#sky[data-sky="night"] .ph { filter: brightness(.85) saturate(.85); }
-#sky[data-sky="night"] .tone { opacity: 1; background: linear-gradient(180deg, rgba(6,12,46,.55), rgba(8,14,50,.26) 60%, rgba(8,14,50,.18)); }
-#sky[data-sky="night"] .stars { opacity: 1; }
-#sky[data-sky="night"] .cl1 { opacity: .2; } #sky[data-sky="night"] .cl2 { opacity: .14; }
-#sky[data-sky="noon"] { --lt: 255,236,190; }
-#sky[data-sky="noon"] .ph { filter: brightness(1.12) saturate(.85); }
-#sky[data-sky="noon"] .tone { opacity: 1; background: linear-gradient(180deg, rgba(70,140,225,.72), rgba(130,190,240,.45) 55%, rgba(40,60,90,.4)); }
-#sky[data-sky="noon"] .cl1 { opacity: .9; } #sky[data-sky="noon"] .cl2 { opacity: .75; }
-#sky[data-sky="rain"] { --lt: 150,170,205; }
-#sky[data-sky="rain"] .ph { filter: brightness(.8) saturate(.4); }
-#sky[data-sky="rain"] .tone { opacity: 1; background: linear-gradient(180deg, rgba(48,56,74,.62), rgba(60,70,90,.38)); }
-#sky[data-sky="rain"] .cl1 { opacity: .55; } #sky[data-sky="rain"] .cl2 { opacity: .5; }
-#sky[data-sky="rain"] .rain { opacity: 1; }
-#sky[data-sky="rain"] .flash { animation: bolt 11s linear infinite; }
-@keyframes bolt { 0%,92%,100% { opacity: 0; } 93% { opacity: .55; } 94% { opacity: .05; } 95% { opacity: .4; } 97% { opacity: 0; } }
-
-/* الهلال والشمس داخل السماء + تخفيف تعتيم الشريط العلوي */
-:root[data-ui="g"] html::before, :root[data-ui="g"] .shell::after { display: none !important; }
-:root[data-ui="g"] .shell::before { height: 9.5rem !important; background: linear-gradient(180deg, rgba(8,6,17,.7), rgba(8,6,17,.38) 55%, rgba(8,6,17,0)) !important; }
-#sky > .orb { right: auto; bottom: auto; left: 66%; top: 9.5%; width: 6.4vw; height: 6.4vw; border-radius: 50%; box-shadow: inset -1.3vw 0 0 0 #fff2c9; -webkit-filter: drop-shadow(0 0 1.4vw rgba(255,235,170,.7)); filter: drop-shadow(0 0 1.4vw rgba(255,235,170,.7)); opacity: 0; transition: opacity 1.2s; transform: rotate(-18deg); }
-#sky > .sun { right: auto; bottom: auto; left: 64%; top: 6%; width: 11vw; height: 11vw; border-radius: 50%; background: radial-gradient(circle, #fffbe8 0 22%, rgba(255,243,190,.85) 34%, rgba(255,230,150,0) 70%); opacity: 0; transition: opacity 1.2s; }
-#sky[data-sky="night"] > .orb { opacity: 1; }
-#sky[data-sky="sunset"] > .orb { opacity: .7; }
-#sky[data-sky="noon"] > .sun { opacity: 1; }
-#sky[data-sky="sunset"] .cl1 { opacity: .7; } #sky[data-sky="sunset"] .cl2 { opacity: .55; }
-#sky[data-sky="night"] .cl1 { opacity: .5; } #sky[data-sky="night"] .cl2 { opacity: .38; }
 </style>
 </head>
 <body>
-<div id="sky" data-sky="sunset" aria-hidden="true"><div class="ph"></div><div class="cl cl1"></div><div class="cl cl2"></div><div class="tone"></div><div class="stars"></div><div class="sun"></div><div class="lt"></div><div class="rain"><i></i><i></i></div><div class="flash"></div></div>
-
 <div class="saver" id="saver" hidden aria-hidden="true"><div class="sv-w w1"></div><div class="sv-w w2"></div><div class="sv-w w3"></div><div class="sv-ripple"></div><div class="sv-l" id="svA"></div><div class="sv-l" id="svB"></div><div class="sv-info" id="svInfo"><div class="sv-time" id="svTime"></div><div class="sv-date" id="svDate"></div><div class="sv-txt" id="svTxt"></div><div class="sv-src" id="svSrc"></div></div></div>
 <div class="ambient" id="ambient" aria-hidden="true"><div class="amb-medal" id="ambMedal"></div><div class="amb-photo" id="ambPhoto"></div></div>
 <div class="adhan-lock" id="adhanLock" hidden role="alertdialog" aria-live="assertive"><video id="adhanVid" playsinline preload="auto"></video><div class="al-card"><i class="al-ic">🕌</i><b id="alT"></b><span id="alS"></span><div class="al-dots" id="alDots" aria-hidden="true"></div><p>لإغلاق الأذان واستكمال التلفزيون اضغط زر الرجوع ٣ مرات</p></div></div>
@@ -892,10 +842,6 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 <div class="panel" id="panel" hidden dir="rtl" lang="ar" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
   <div class="sheet">
     <h2 id="panelTitle">تخصيص الشاشة</h2>
-    <div>
-      <h3>السماء (خلفية الرئيسية)</h3>
-      <div class="seg" id="skySeg"></div>
-    </div>
     <div>
       <h3>اللون</h3>
       <div class="swatches" id="swatches"></div>
@@ -1080,11 +1026,10 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
     ["green", "ذهبي ليلي", "#e8c36a"], ["mint", "زمردي", "#4fd1a5"], ["blue", "أزرق", "#7db4ff"],
     ["maroon", "عنابي", "#ff8a9b"], ["violet", "بنفسجي", "#c3aaff"], ["gold", "ذهبي دافئ", "#f0c35c"]
   ];
-  var state = { navSound: true, ptune: { Fajr: 0, Sunrise: 0, Dhuhr: 0, Maghrib: 0, Isha: 0, Midnight: 0 }, palette: "green", sky: "auto", ui: "g", uiv: 3, locAuto: true, geo: null, offset: 0, auto: { sabah: true, nudba: true, kumayl: false }, morning: 360, night: 1200, rotate: true, voice: {}, start: "home", liveSound: false, readWith: true, loc: { c: "KW", i: 0 }, pmethod: "jafari", adhan: { vol: 30, lvl: 2, on: true, voice: 0, pr: { Fajr: false, Dhuhr: true, Maghrib: true, Isha: true }, pre: 0 }, rfont: 2.6, rspeed: 24, homeApps: null, speed: 1, saver: { on: true, after: 300, every: 30 }, bg: { mode: "fixed", every: 60 } };
+  var state = { navSound: true, ptune: { Fajr: 0, Sunrise: 0, Dhuhr: 0, Maghrib: 0, Isha: 0, Midnight: 0 }, palette: "green", ui: "g", uiv: 3, locAuto: true, geo: null, offset: 0, auto: { sabah: true, nudba: true, kumayl: false }, morning: 360, night: 1200, rotate: true, voice: {}, start: "home", liveSound: false, readWith: true, loc: { c: "KW", i: 0 }, pmethod: "jafari", adhan: { vol: 30, lvl: 2, on: true, voice: 0, pr: { Fajr: false, Dhuhr: true, Maghrib: true, Isha: true }, pre: 0 }, rfont: 2.6, rspeed: 24, homeApps: null, speed: 1, saver: { on: true, after: 300, every: 30 }, bg: { mode: "fixed", every: 60 } };
   try {
     var saved = JSON.parse(localStorage.getItem("tv-hijri") || "{}");
     if (saved.palette && /^(green|mint|blue|maroon|violet|gold)$/.test(saved.palette)) state.palette = saved.palette;
-    if (saved.sky && /^(auto|sunset|night|noon|rain)$/.test(saved.sky)) state.sky = saved.sky;
     state.ui = "g";
     if (saved.ptune) for (var tk in state.ptune) if (typeof saved.ptune[tk] === "number" && Math.abs(saved.ptune[tk]) <= 30) state.ptune[tk] = Math.round(saved.ptune[tk]);
     if (typeof saved.offset === "number") state.offset = saved.offset;
@@ -1279,33 +1224,7 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 
   /* لوحة التخصيص */
   var panel = $("panel");
-
-  /* السماء: أجواء الخلفية (تلقائي حسب الوقت) */
-  var SKYS = [["auto", "تلقائي"], ["sunset", "مغرب"], ["night", "ليل"], ["noon", "ظهر"], ["rain", "مطر"]];
-  function skyAuto() {
-    var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
-    if (h >= 18.4 || h < 5.3) return "night";
-    if (h >= 16.2 || h < 6.8) return "sunset";
-    return "noon";
-  }
-  function applySky() {
-    var el = document.getElementById("sky"); if (!el) return;
-    el.setAttribute("data-sky", state.sky === "auto" ? skyAuto() : state.sky);
-    var bs = document.querySelectorAll("#skySeg button");
-    for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", String(bs[i].dataset.s === state.sky));
-  }
-  function buildSky() {
-    var box = $("skySeg"); if (!box) return;
-    box.innerHTML = SKYS.map(function (s) { return "<button type=\"button\" data-s=\"" + s[0] + "\" aria-pressed=\"false\">" + s[1] + "</button>"; }).join("");
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      state.sky = b.dataset.s; applySky(); save();
-    });
-    applySky();
-  }
-  setInterval(function () { if (state.sky === "auto") applySky(); }, 300000);
   function buildPanel() {
-    buildSky();
     var sw = $("swatches"), s = "";
     PALETTES.forEach(function (p) {
       s += "<button class=\"sw\" type=\"button\" data-p=\"" + p[0] + "\" aria-pressed=\"false\"><i style=\"background:" + p[2] + "\"></i>" + p[1] + "</button>";
@@ -1415,7 +1334,7 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
     $("panelTitle").textContent = SET_CARDS[n].t; $("close").textContent = "رجوع";
     var f = sheet.querySelector(".sec.on [aria-pressed=true]") || sheet.querySelector(".sec.on button"); if (f) f.focus();
   }
-  function openPanel() { applySky(); buildTune(); buildReciters(); panel.hidden = false; markOffsets(); applyPalette(); applyUI(); setOpener = null; setGo("home"); }
+  function openPanel() { buildTune(); buildReciters(); panel.hidden = false; markOffsets(); applyPalette(); applyUI(); setOpener = null; setGo("home"); }
   function closePanel() { if (setPage !== "home") { setGo("home"); return; } panel.hidden = true; $("gear").focus(); }
   $("gear").addEventListener("click", openPanel);
   $("close").addEventListener("click", closePanel);
@@ -3015,7 +2934,7 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
   }).catch(function () {});
   setInterval(tick, 20000);
   setTimeout(tick, 3000);
-  applyPalette(); applySky();
+  applyPalette();
   applyUI();
   renderClock();
   renderDate();
