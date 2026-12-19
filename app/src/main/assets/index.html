@@ -605,10 +605,20 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
 :root[data-ui="g"] .lib-grid .tile span:not(.ic) { font-size: .95rem; }
 :root[data-ui="g"] .lib-h { color: var(--accent); }
 :root[data-ui="g"] .card .btn, :root[data-ui="g"] .lib-grid .card > .btn { border-radius: 99px; }
+
+:root[data-ui="g"] .saver.photo .sv-l { display: block; }
+:root[data-ui="g"] .saver.photo .sv-w, :root[data-ui="g"] .saver.photo .sv-ripple { display: none; }
+:root[data-ui="g"] .saver.photo { background: #000; }
+:root[data-ui="g"] .saver.photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,0) 62%), linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0) 28%); }
+:root[data-ui="g"] .saver .sv-info { z-index: 2; }
+:root[data-ui="g"] .sv-txt { font-size: 2.9rem; line-height: 1.75; opacity: 1; }
+:root[data-ui="g"] .sv-src { margin-top: 1rem; font-size: 1.7rem; color: var(--accent); opacity: .95; }
+.sv-src { display: none; }
+:root[data-ui="g"] .sv-src { display: block; }
 </style>
 </head>
 <body>
-<div class="saver" id="saver" hidden aria-hidden="true"><div class="sv-w w1"></div><div class="sv-w w2"></div><div class="sv-w w3"></div><div class="sv-ripple"></div><div class="sv-l" id="svA"></div><div class="sv-l" id="svB"></div><div class="sv-info" id="svInfo"><div class="sv-time" id="svTime"></div><div class="sv-date" id="svDate"></div><div class="sv-txt" id="svTxt"></div></div></div>
+<div class="saver" id="saver" hidden aria-hidden="true"><div class="sv-w w1"></div><div class="sv-w w2"></div><div class="sv-w w3"></div><div class="sv-ripple"></div><div class="sv-l" id="svA"></div><div class="sv-l" id="svB"></div><div class="sv-info" id="svInfo"><div class="sv-time" id="svTime"></div><div class="sv-date" id="svDate"></div><div class="sv-txt" id="svTxt"></div><div class="sv-src" id="svSrc"></div></div></div>
 <div class="ambient" id="ambient" aria-hidden="true"><div class="amb-medal" id="ambMedal"></div><div class="amb-photo" id="ambPhoto"></div></div>
 <div class="adhan-lock" id="adhanLock" hidden role="alertdialog" aria-live="assertive"><video id="adhanVid" playsinline preload="auto"></video><div class="al-card"><i class="al-ic">🕌</i><b id="alT"></b><span id="alS"></span><div class="al-dots" id="alDots" aria-hidden="true"></div><p>لإغلاق الأذان واستكمال التلفزيون اضغط زر الرجوع ٣ مرات</p></div></div>
 <div class="adhan-bar" id="adhanBar" hidden role="status" aria-live="assertive"><div class="adhan-txt"><b id="adhanT"></b><span id="adhanS"></span></div><button type="button" class="btn" id="adhanStop">إيقاف</button></div>
@@ -2607,6 +2617,34 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
     var c = $(id).children;
     for (var i = 0; i < c.length; i++) c[i].setAttribute("aria-pressed", String(c[i].dataset.v === String(val)));
   }
+  var SV_HAD = [
+    { t: "المؤمنُ أخو المؤمنِ، عينُهُ ودليلُهُ، لا يخونُهُ ولا يظلمُهُ ولا يغشُّهُ، ولا يعدُهُ عِدةً فيخلفَها", s: "عن الإمام الصادق (ع) · الكافي، كتاب الإيمان والكفر" },
+    { t: "اختبِروا إخوانَكم بخصلتين: محافظةٌ على الصلواتِ في مواقيتِها، والبِرُّ بالإخوانِ في العُسرِ واليُسرِ", s: "عن الإمام الصادق (ع) · الكافي، كتاب العشرة" },
+    { t: "العقلُ ما عُبد به الرحمنُ واكتُسب به الجنان", s: "عن الإمام الصادق (ع) · الكافي، كتاب العقل والجهل" },
+    { t: "لا فقرَ أشدُّ من الجهل، ولا مالَ أعودُ من العقل", s: "عن النبي (ص) لعلي (ع) · الكافي، كتاب العقل والجهل" },
+    { t: "إنَّ الحسدَ يأكلُ الإيمانَ كما تأكلُ النارُ الحطب", s: "عن الإمام الصادق (ع) · الكافي، باب الحسد" },
+    { t: "سِبابُ المؤمنِ فسوق، وقتالُهُ كفر، وأكلُ لحمِهِ معصية، وحرمةُ مالِهِ كحرمةِ دمِهِ", s: "عن الإمام الصادق (ع) · الكافي، باب السباب" },
+    { t: "يُغفَرُ للجاهلِ سبعون ذنباً قبل أن يُغفَرَ للعالمِ ذنبٌ واحد", s: "عن الإمام الصادق (ع) · الكافي، كتاب فضل العلم" },
+    { t: "إذا رأيتم العالمَ محبّاً لدنياه فاتّهِموهُ على دينِكم، فإنَّ كلَّ محبٍّ لشيءٍ يحوطُ ما أحبّ", s: "عن الإمام الصادق (ع) · الكافي، كتاب فضل العلم" },
+    { t: "إذا أحببتَ رجلاً فأخبرْهُ بذلك، فإنّه أثبتُ للمودةِ بينكما", s: "عن الإمام الصادق (ع) · الكافي، كتاب العشرة" },
+    { t: "يا علي، أفضلُ الجهادِ من أصبحَ لا يَهُمُّ بظلمِ أحد", s: "وصية النبي (ص) لعلي (ع) · من لا يحضره الفقيه" },
+    { t: "يا علي، شرُّ الناسِ من باعَ آخرتَهُ بدنياه", s: "وصية النبي (ص) لعلي (ع) · من لا يحضره الفقيه" },
+    { t: "يا علي، ثلاثٌ من مكارمِ الأخلاق: تَصِلُ من قطعك، وتُعطي من حرمك، وتعفو عمّن ظلمك", s: "وصية النبي (ص) لعلي (ع) · من لا يحضره الفقيه" },
+    { t: "يا علي، ثلاثٌ منجيات: تكُفُّ لسانك، وتبكي على خطيئتك، ويَسَعُكَ بيتك", s: "وصية النبي (ص) لعلي (ع) · من لا يحضره الفقيه" },
+    { t: "يا علي، ثلاثٌ من أبوابِ البرّ: سخاءُ النفس، وطِيبُ الكلام، والصبرُ على الأذى", s: "وصية النبي (ص) لعلي (ع) · من لا يحضره الفقيه" },
+    { t: "يا علي، سيّدُ الأعمالِ ثلاثُ خصال: إنصافُكَ الناسَ من نفسك، ومساواةُ الأخِ في الله، وذكرُ اللهِ على كلِّ حال", s: "وصية النبي (ص) لعلي (ع) · من لا يحضره الفقيه" },
+    { t: "يا علي، آفةُ الحديثِ الكذب", s: "وصية النبي (ص) لعلي (ع) · من لا يحضره الفقيه" },
+    { t: "من استغفرَ بلسانِهِ ولم يندمْ بقلبِهِ فقد استهزأَ بنفسِه، ومن سألَ اللهَ التوفيقَ ولم يجتهدْ فقد استهزأَ بنفسِه", s: "عن الإمام الرضا (ع) · بحار الأنوار" },
+    { t: "لا يَضُرُّكَ سخطُ من رضاهُ جَور", s: "عن الإمام الجواد (ع) · بحار الأنوار، ج ٧٥" }
+  ];
+  var svHi = Math.floor(Math.random() * SV_HAD.length), svN = 0;
+  function svSet() {
+    var o = occasion(), t, s = "";
+    if (o && svN % 2 === 0) { t = o.a + " · " + o.b; }
+    else { var h = SV_HAD[svHi++ % SV_HAD.length]; t = h.t; s = h.s; }
+    svN++;
+    $("svTxt").textContent = t; $("svSrc").textContent = s;
+  }
   var saverOn = false, lastAct = Date.now(), svTimer = null, svIdx = 0, svFlip = false, svPos = 0;
   function svShow(i) {
     var a = $("svA"), b = $("svB"), nxt = svFlip ? a : b, old = svFlip ? b : a;
@@ -2617,7 +2655,7 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
   function svTick() {
     $("svTime").textContent = $("time").textContent + " " + ($("period").textContent || "");
     $("svDate").textContent = ($("greg").textContent || "");
-    $("svTxt").textContent = svText();
+    svSet();
     var p = SV_POS[svPos++ % SV_POS.length], st = $("svInfo").style;
     st.right = p.right; st.left = p.left; st.top = p.top; st.bottom = p.bottom;
     if (SHRINES.length) { svIdx += 1; svShow(svIdx); }
@@ -2634,7 +2672,7 @@ body:has(#player:not([hidden])) .reader { padding-bottom: 17rem; }
       svPos = 0;
       $("svTime").textContent = $("time").textContent + " " + ($("period").textContent || "");
       $("svDate").textContent = $("greg").textContent || "";
-      $("svTxt").textContent = svText();
+      svSet();
       if (SHRINES.length) svShow(svIdx);
       svTimer = setInterval(svTick, state.saver.every * 1000);
     });
